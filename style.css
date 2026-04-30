@@ -56,9 +56,9 @@ body {
   top: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(245, 243, 237, 0.92);
+  background: rgba(245, 243, 237, 0.95);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(61, 74, 71, 0.08);
+  border-bottom: 1px solid rgba(156, 175, 136, 0.2);
 }
 
 .navbar {
@@ -68,6 +68,7 @@ body {
   padding: 1rem var(--spacing-lg);
   max-width: 1200px;
   margin: 0 auto;
+  width: 100%;
 }
 
 .navbar__logo {
