@@ -2,13 +2,12 @@
    CSS Variables & Root Styles
    ============================================ */
 :root {
-  --color-primary: #ff9a9e;
-  --color-primary-light: #fecfef;
-  --color-peach: #ffd194;
-
-  --color-text-dark: #2d3436;
-  --color-text-light: #636e72;
-  --color-bg: #ffffff;
+  --color-primary: #9CAF88;
+  --color-secondary: #B8D4E8;
+  --color-accent: #D4A574;
+  --color-bg: #F5F3ED;
+  --color-text-dark: #3D4A47;
+  --color-text-light: #A8ACAA;
 
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
@@ -35,6 +34,7 @@ body {
   line-height: 1.7;
   font-size: 16px;
   overflow-x: hidden;
+  background-color: var(--color-bg);
 
   background-image: url("background.jpg");
   background-size: cover;
@@ -56,9 +56,9 @@ body {
   top: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(245, 243, 237, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(61, 74, 71, 0.08);
 }
 
 .navbar {
@@ -124,8 +124,8 @@ body {
   margin: 0 auto var(--spacing-xl);
   border-radius: 50%;
   padding: 6px;
-  background: linear-gradient(135deg, #fff, var(--color-primary-light));
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+  box-shadow: 0 8px 24px rgba(156, 175, 136, 0.15);
 }
 
 .hero__profile-inner {
@@ -133,7 +133,7 @@ body {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background: #fff;
+  background: var(--color-bg);
 }
 
 .profile-img {
@@ -142,26 +142,26 @@ body {
   object-fit: cover;
 }
 
-.hero__title,
-.hero__subtitle {
-  font-size: clamp(2.5rem, 6vw, 3.5rem);
+.hero__title {
+  font-size: clamp(2.8rem, 7vw, 3.8rem);
   font-weight: 700;
   color: var(--color-text-dark);
   line-height: 1.2;
+  margin-bottom: var(--spacing-md);
 }
 
 .hero__subtitle {
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-size: clamp(1.3rem, 4vw, 2rem);
   font-weight: 400;
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
   color: var(--color-text-light);
 }
 
 .highlight {
   background: linear-gradient(
     120deg,
-    rgba(254, 207, 239, 0.6) 0%,
-    rgba(255, 209, 148, 0.6) 100%
+    rgba(156, 175, 136, 0.15) 0%,
+    rgba(184, 212, 232, 0.15) 100%
   );
   background-repeat: no-repeat;
   background-size: 100% 30%;
@@ -181,13 +181,13 @@ body {
 .cta-primary {
   display: inline-block;
   padding: 1rem 2.5rem;
-  background: linear-gradient(135deg, var(--color-primary), #ffb8bc);
+  background: var(--color-primary);
   color: white;
   text-decoration: none;
   border-radius: var(--border-radius-lg);
   font-weight: 600;
   font-size: 1.1rem;
-  box-shadow: 0 10px 20px rgba(255, 154, 158, 0.3);
+  box-shadow: 0 10px 20px rgba(156, 175, 136, 0.25);
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -195,7 +195,7 @@ body {
 
 .cta-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 25px rgba(255, 154, 158, 0.4);
+  box-shadow: 0 15px 25px rgba(156, 175, 136, 0.35);
 }
 
 /* ============================================
@@ -206,9 +206,10 @@ body {
 }
 
 .section-title {
-  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 700;
   margin-bottom: var(--spacing-2xl);
+  color: var(--color-text-dark);
 }
 
 .carousel-container {
@@ -260,12 +261,12 @@ body {
 .service-card {
   width: 280px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(0, 0, 0, 0.03);
+  background: rgba(245, 243, 237, 0.95);
+  border: 1px solid rgba(156, 175, 136, 0.15);
   padding: var(--spacing-xl) var(--spacing-lg);
   border-radius: var(--border-radius-md);
   text-align: center;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
   transition: transform 0.3s ease;
   cursor: default;
 }
@@ -282,21 +283,21 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 2.5rem;
-  background: white;
-  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.03);
+  background: var(--color-bg);
+  box-shadow: inset 0 0 15px rgba(156, 175, 136, 0.08);
 }
 
 .shape-1 {
   border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-  background: #fce4ec;
+  background: rgba(156, 175, 136, 0.12);
 }
 .shape-2 {
   border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  background: #fff3e0;
+  background: rgba(212, 165, 116, 0.12);
 }
 .shape-3 {
   border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  background: #e8f5e9;
+  background: rgba(184, 212, 232, 0.12);
 }
 .shape-4 {
   border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
