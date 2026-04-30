@@ -112,6 +112,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 165, 116, 0.05) 0%,
+    rgba(184, 212, 232, 0.03) 100%
+  );
 }
 
 .hero__content {
@@ -125,8 +130,13 @@ body {
   margin: 0 auto var(--spacing-xl);
   border-radius: 50%;
   padding: 6px;
-  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
-  box-shadow: 0 8px 24px rgba(156, 175, 136, 0.15);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: 0 12px 32px rgba(156, 175, 136, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.hero__profile:hover {
+  transform: scale(1.05);
 }
 
 .hero__profile-inner {
@@ -134,13 +144,18 @@ body {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--color-bg);
+  background: white;
 }
 
 .profile-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.hero__profile:hover .profile-img {
+  transform: scale(1.05);
 }
 
 .hero__title {
@@ -161,12 +176,14 @@ body {
 .highlight {
   background: linear-gradient(
     120deg,
-    rgba(156, 175, 136, 0.15) 0%,
-    rgba(184, 212, 232, 0.15) 100%
+    rgba(212, 165, 116, 0.4) 0%,
+    rgba(184, 212, 232, 0.4) 100%
   );
   background-repeat: no-repeat;
   background-size: 100% 30%;
   background-position: 0 88%;
+  padding: 0 0.3em;
+  border-radius: 0.3em;
 }
 
 .hero__bio-wrapper {
@@ -175,19 +192,24 @@ body {
 }
 
 .hero__bio {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
   color: var(--color-text-light);
+  line-height: 1.8;
+}
+
+.hero__cta-wrapper {
+  margin-top: var(--spacing-xl);
 }
 
 .cta-primary {
   display: inline-block;
   padding: 1rem 2.5rem;
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), rgba(156, 175, 136, 0.9));
   color: white;
   text-decoration: none;
   border-radius: var(--border-radius-lg);
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2vw, 1.1rem);
   box-shadow: 0 10px 20px rgba(156, 175, 136, 0.25);
   transition:
     transform 0.3s ease,
@@ -195,8 +217,8 @@ body {
 }
 
 .cta-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 25px rgba(156, 175, 136, 0.35);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(156, 175, 136, 0.35);
 }
 
 /* ============================================
