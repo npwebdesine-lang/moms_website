@@ -1,0 +1,29 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="40" cy="40" r="38" fill="#e3f2fd" stroke="none"/>
+
+  <!-- Light bulb base -->
+  <circle cx="40" cy="28" r="10" fill="none" stroke="#B8D4E8" stroke-width="2"/>
+
+  <!-- Light bulb glow (inner circle) -->
+  <circle cx="40" cy="28" r="8" fill="none" stroke="#B8D4E8" stroke-width="1" opacity="0.5"/>
+
+  <!-- Bulb filament/shine -->
+  <path d="M 35 32 Q 40 24 45 32" fill="none" stroke="#B8D4E8" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Bulb base/socket -->
+  <rect x="37" y="38" width="6" height="4" rx="1" fill="none" stroke="#B8D4E8" stroke-width="1.5"/>
+
+  <!-- Bulb stand -->
+  <rect x="38" y="42" width="4" height="6" rx="1" fill="none" stroke="#B8D4E8" stroke-width="1.5"/>
+
+  <!-- Light rays emanating from bulb -->
+  <line x1="40" y1="14" x2="40" y2="8" stroke="#B8D4E8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+  <line x1="55" y1="19" x2="59" y2="15" stroke="#B8D4E8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+  <line x1="25" y1="19" x2="21" y2="15" stroke="#B8D4E8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Text representation (abstract) -->
+  <line x1="30" y1="58" x2="50" y2="58" stroke="#B8D4E8" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="32" y1="64" x2="48" y2="64" stroke="#B8D4E8" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="35" y1="70" x2="45" y2="70" stroke="#B8D4E8" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+</svg>
