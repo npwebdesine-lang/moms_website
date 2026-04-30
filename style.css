@@ -1,0 +1,403 @@
+/* ============================================
+   CSS Variables & Root Styles
+   ============================================ */
+:root {
+  --color-primary: #ff9a9e;
+  --color-primary-light: #fecfef;
+  --color-peach: #ffd194;
+
+  --color-text-dark: #2d3436;
+  --color-text-light: #636e72;
+  --color-bg: #ffffff;
+
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 5rem;
+
+  --border-radius-md: 1.5rem;
+  --border-radius-lg: 2.5rem;
+  --border-radius-full: 50%;
+
+  --font-family: "Rubik", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text-dark);
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+
+  background-image: url("background.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+}
+
+/* Typography Utility */
+.text-center {
+  text-align: center;
+}
+.reveal-text {
+  overflow: hidden;
+}
+
+/* Header & Navigation */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-text-dark);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.navbar__links {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-lg);
+}
+
+.navbar__links a {
+  text-decoration: none;
+  color: var(--color-text-light);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar__links a:hover {
+  color: var(--color-primary);
+}
+
+/* Hero Section */
+.hero {
+  padding: calc(var(--spacing-2xl) + 80px) var(--spacing-lg) var(--spacing-2xl);
+  text-align: center;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero__profile {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto var(--spacing-xl);
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, #fff, var(--color-primary-light));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.hero__profile-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__title,
+.hero__subtitle {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  line-height: 1.2;
+}
+
+.hero__subtitle {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 400;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-light);
+}
+
+.highlight {
+  background: linear-gradient(
+    120deg,
+    rgba(254, 207, 239, 0.6) 0%,
+    rgba(255, 209, 148, 0.6) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 30%;
+  background-position: 0 88%;
+}
+
+.hero__bio-wrapper {
+  overflow: hidden;
+  margin-bottom: var(--spacing-xl);
+}
+
+.hero__bio {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
+
+.cta-primary {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, var(--color-primary), #ffb8bc);
+  color: white;
+  text-decoration: none;
+  border-radius: var(--border-radius-lg);
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 20px rgba(255, 154, 158, 0.3);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cta-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(255, 154, 158, 0.4);
+}
+
+/* ============================================
+   Carousel / Services Section
+   ============================================ */
+.services {
+  padding: var(--spacing-2xl) 0;
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.carousel-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  padding: 10px 0;
+}
+
+/* הטשטוש בצדדים כדי שהכרטיסים יעלמו ברכות */
+.carousel-container::before,
+.carousel-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.carousel-container::before {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg), transparent);
+}
+
+.carousel-container::after {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg), transparent);
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+}
+
+.carousel-group {
+  display: flex;
+  gap: var(--spacing-xl);
+  padding-left: var(--spacing-xl);
+  animation: scroll-carousel 35s linear infinite;
+}
+
+/* עצירת האנימציה כשהעכבר מעל הקרוסלה */
+.carousel-track:hover .carousel-group {
+  animation-play-state: paused;
+}
+
+.service-card {
+  width: 280px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-card__icon-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  background: white;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.03);
+}
+
+.shape-1 {
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  background: #fce4ec;
+}
+.shape-2 {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  background: #fff3e0;
+}
+.shape-3 {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  background: #e8f5e9;
+}
+.shape-4 {
+  border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+  background: #e3f2fd;
+}
+.shape-5 {
+  border-radius: 70% 30% 40% 60% / 50% 60% 40% 50%;
+  background: #f3e5f5;
+}
+
+.service-card__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.service-card__desc {
+  font-size: 1rem;
+  color: var(--color-text-light);
+}
+
+/* שימו לב: מכיוון שהאתר ב-RTL (ימין לשמאל), פלוס ב-X מזיז שמאלה בחלק מהדפדפנים המודרניים. 
+   אם משום מה זה זז הפוך אצלך, פשוט שנה את ה-100% למינוס -100%. */
+@keyframes scroll-carousel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Contact Section */
+.contact {
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  text-align: center;
+}
+
+.contact__subtitle {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xl);
+}
+
+.contact__buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.contact__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 1rem 2rem;
+  background: #25d366;
+  color: white;
+  text-decoration: none;
+  border-radius: var(--border-radius-lg);
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.contact__btn:hover {
+  transform: translateY(-3px);
+}
+
+.contact__signature {
+  font-size: 1.3rem;
+  font-family: "Rubik", sans-serif;
+  color: var(--color-text-light);
+  line-height: 1.4;
+}
+
+.signature-name {
+  font-size: 2.5rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+/* Footer */
+.footer {
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hero__profile {
+    width: 150px;
+    height: 150px;
+  }
+}
