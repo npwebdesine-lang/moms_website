@@ -222,10 +222,12 @@ body {
 }
 
 /* ============================================
-   Carousel / Services Section
+   Services Section - Static Grid
    ============================================ */
 .services {
-  padding: var(--spacing-2xl) 0;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .section-title {
@@ -235,67 +237,27 @@ body {
   color: var(--color-text-dark);
 }
 
-.carousel-container {
-  overflow: hidden;
-  width: 100%;
-  position: relative;
-  padding: 10px 0;
-}
-
-/* הטשטוש בצדדים כדי שהכרטיסים יעלמו ברכות */
-.carousel-container::before,
-.carousel-container::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 80px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.carousel-container::before {
-  right: 0;
-  background: linear-gradient(to left, var(--color-bg), transparent);
-}
-
-.carousel-container::after {
-  left: 0;
-  background: linear-gradient(to right, var(--color-bg), transparent);
-}
-
-.carousel-track {
-  display: flex;
-  width: max-content;
-}
-
-.carousel-group {
-  display: flex;
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--spacing-xl);
-  padding-left: var(--spacing-xl);
-  animation: scroll-carousel 35s linear infinite;
-}
-
-/* עצירת האנימציה כשהעכבר מעל הקרוסלה */
-.carousel-track:hover .carousel-group {
-  animation-play-state: paused;
+  width: 100%;
 }
 
 .service-card {
-  width: 280px;
-  flex-shrink: 0;
-  background: rgba(245, 243, 237, 0.95);
-  border: 1px solid rgba(156, 175, 136, 0.15);
-  padding: var(--spacing-xl) var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--color-primary);
   border-radius: var(--border-radius-md);
+  padding: var(--spacing-xl) var(--spacing-lg);
   text-align: center;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: default;
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
 }
 
 .service-card__icon-wrapper {
@@ -306,51 +268,44 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 2.5rem;
-  background: var(--color-bg);
-  box-shadow: inset 0 0 15px rgba(156, 175, 136, 0.08);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
 }
 
 .shape-1 {
   border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-  background: rgba(156, 175, 136, 0.12);
+  background: #FFB6D9;
 }
+
 .shape-2 {
   border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  background: rgba(212, 165, 116, 0.12);
+  background: #FFB347;
 }
+
 .shape-3 {
   border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  background: rgba(184, 212, 232, 0.12);
+  background: #90EE90;
 }
+
 .shape-4 {
   border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
-  background: #e3f2fd;
+  background: #87CEEB;
 }
+
 .shape-5 {
   border-radius: 70% 30% 40% 60% / 50% 60% 40% 50%;
-  background: #f3e5f5;
+  background: #DDA0DD;
 }
 
 .service-card__title {
   font-size: 1.3rem;
   font-weight: 600;
   margin-bottom: var(--spacing-sm);
+  color: var(--color-text-dark);
 }
 
 .service-card__desc {
   font-size: 1rem;
   color: var(--color-text-light);
-}
-
-/* שימו לב: מכיוון שהאתר ב-RTL (ימין לשמאל), פלוס ב-X מזיז שמאלה בחלק מהדפדפנים המודרניים. 
-   אם משום מה זה זז הפוך אצלך, פשוט שנה את ה-100% למינוס -100%. */
-@keyframes scroll-carousel {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(100%);
-  }
 }
 
 /* Contact Section */

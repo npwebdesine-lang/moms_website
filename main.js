@@ -45,20 +45,20 @@ function initServices() {
     );
   }
 
-  // חשיפה עדינה של כל אזור הקרוסלה בבת אחת (כדי לא להפריע לתנועה שלה)
-  const carousel = document.querySelector(".carousel-container");
-  if (carousel) {
+  // Fade-in animation for service cards
+  const cards = document.querySelectorAll(".service-card");
+  if (cards.length > 0) {
     gsap.fromTo(
-      carousel,
+      cards,
       { opacity: 0, y: 30 },
       {
         opacity: 1,
         y: 0,
-        duration: 1,
+        duration: 0.8,
         ease: "power2.out",
-        delay: 0.2,
+        stagger: 0.1,
         scrollTrigger: {
-          trigger: carousel,
+          trigger: ".services-grid",
           start: "top 85%",
           once: true,
         },
