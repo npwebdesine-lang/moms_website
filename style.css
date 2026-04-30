@@ -312,6 +312,11 @@ body {
 .contact {
   padding: var(--spacing-2xl) var(--spacing-lg);
   text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(184, 212, 232, 0.05) 0%,
+    transparent 100%
+  );
 }
 
 .contact__subtitle {
@@ -330,8 +335,9 @@ body {
 .contact__btn {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-sm);
-  padding: 1rem 2rem;
+  padding: 1.2rem 2.5rem;
   background: #25d366;
   color: white;
   text-decoration: none;
@@ -339,11 +345,23 @@ body {
   font-weight: 600;
   font-size: 1.1rem;
   box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  cursor: pointer;
 }
 
 .contact__btn:hover {
   transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+}
+
+.contact__btn-icon {
+  display: inline-block;
+  font-size: 1.3rem;
+}
+
+.contact__btn-text {
+  display: inline;
 }
 
 .contact__signature {
@@ -362,11 +380,12 @@ body {
 
 /* Footer */
 .footer {
-  padding: var(--spacing-lg);
+  padding: 1rem;
   text-align: center;
   color: var(--color-text-light);
   font-size: 0.9rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  background: rgba(156, 175, 136, 0.08);
+  border-top: 1px solid rgba(156, 175, 136, 0.2);
 }
 
 /* Responsive */
@@ -378,5 +397,11 @@ body {
   .hero__profile {
     width: 150px;
     height: 150px;
+  }
+  .contact__btn-text {
+    display: none;
+  }
+  .contact__btn {
+    padding: 1rem 1.2rem;
   }
 }
